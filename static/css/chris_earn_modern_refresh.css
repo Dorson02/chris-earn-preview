@@ -1,0 +1,1417 @@
+
+/* CHRIS EARN 2026 modern design system */
+:root {
+  color-scheme: light;
+  --ce-bg: #f4f7fb;
+  --ce-surface: #fff;
+  --ce-primary: #1677ff;
+  --ce-primary-dark: #0d5fd4;
+  --ce-dark: #071b35;
+  --ce-text: #172b45;
+  --ce-muted: #718096;
+  --ce-border: #e4eaf2;
+  --ce-success: #16834a;
+  --ce-warning: #a86b00;
+  --ce-danger: #c63737;
+  --ce-radius: 18px;
+  --ce-shadow: 0 10px 30px rgba(7,27,53,.07);
+}
+
+body { background:var(--ce-bg); color:var(--ce-text); }
+main { width:min(100% - 28px, 1120px); margin:28px auto; }
+.ce-topbar { min-height:72px; padding:12px clamp(14px,3vw,32px); backdrop-filter:blur(14px); }
+.ce-brand { gap:12px; font-size:1.03rem; }
+.ce-brand img { width:46px; height:46px; }
+h1,h2,h3,h4 { color:var(--ce-dark); letter-spacing:-.025em; }
+h1 { font-size:clamp(1.55rem,4vw,2.15rem); }
+h2 { font-size:clamp(1.2rem,3vw,1.55rem); }
+.card, section, .container { border:1px solid var(--ce-border); border-radius:var(--ce-radius); box-shadow:var(--ce-shadow); }
+button, input[type=submit], .btn, a.button { border-radius:12px; font-weight:650; transition:transform .16s ease, box-shadow .16s ease, background .16s ease; }
+button:hover, input[type=submit]:hover, .btn:hover { transform:translateY(-1px); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid rgba(22,119,255,.25); outline-offset:2px; }
+input,select,textarea { width:100%; min-height:46px; border:1px solid var(--ce-border); border-radius:12px; background:#fff; color:var(--ce-text); }
+label { display:block; margin:10px 0 6px; color:var(--ce-dark); font-weight:650; }
+table { width:100%; border-collapse:collapse; }
+th { color:var(--ce-muted); font-size:.82rem; font-weight:700; text-align:left; }
+th,td { padding:12px 10px; border-bottom:1px solid var(--ce-border); }
+.badge,.status,.ce-partner-status { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:6px 11px; font-size:.82rem; font-weight:700; }
+.success,.status-approved,.status-verified { background:#e7f7ed; color:var(--ce-success); }
+.warning,.status-pending { background:#fff5dc; color:var(--ce-warning); }
+.danger,.status-rejected,.status-suspended { background:#ffeded; color:var(--ce-danger); }
+.ce-menu { border-radius:16px; box-shadow:0 18px 48px rgba(7,27,53,.18); }
+.ce-menu a { border-radius:10px; }
+.ce-tagline,.muted { color:var(--ce-muted); }
+@media(max-width:640px) {
+  main { width:calc(100% - 20px); margin:16px auto; }
+  .ce-topbar { min-height:62px; }
+  .card,section,.container { border-radius:15px; }
+  th,td { padding:10px 7px; font-size:.88rem; }
+  .table-wrap { width:100%; overflow-x:auto; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; }
+}
+
+/* CHRIS EARN fixed five-item mobile navigation */
+.ce-mobile-bottom-nav{display:none}
+@media(max-width:760px){body.ce-app-page{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.ce-mobile-bottom-nav{position:fixed;z-index:1000;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #dce5f0;box-shadow:0 -5px 22px rgba(7,27,53,.09);backdrop-filter:blur(12px)}.ce-mobile-bottom-nav a{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#52647a;text-decoration:none;font-size:20px;line-height:1.1;padding:3px 1px}.ce-mobile-bottom-nav a small{font-size:10px;font-weight:650;white-space:nowrap}.ce-mobile-bottom-nav a[aria-current=page]{color:#1677ff}.ce-mobile-bottom-nav a[aria-current=page] small{font-weight:800}}
+
+/* Shared responsive controls across existing CHRIS EARN screens */
+.ce-app-page :is(input,select,textarea){max-width:100%;border-radius:10px} .ce-app-page :is(button,.ce-button){min-height:42px;border-radius:10px;font-weight:650} .ce-app-page :is(input,select,textarea,button,a):focus-visible{outline:3px solid rgba(22,119,255,.35);outline-offset:2px} .ce-app-page :is(table){width:100%;border-collapse:collapse} .ce-app-page :is(th,td){padding:10px 12px;border-bottom:1px solid #e7edf5;text-align:left;overflow-wrap:anywhere} .ce-app-page :is(.card,.ce-card){border-radius:15px} @media(max-width:760px){.ce-app-page main{max-width:100%;overflow-wrap:anywhere}.ce-app-page :is(table){display:block;overflow-x:auto;white-space:nowrap}}
+
+
+/* CHRIS EARN unified product interface, responsive and accessible */
+:root {
+  --ce-bg: #f3f6fb;
+  --ce-surface: #ffffff;
+  --ce-surface-soft: #f7f9fd;
+  --ce-primary: #1769e8;
+  --ce-primary-dark: #1054bd;
+  --ce-dark: #09213f;
+  --ce-text: #1d2d43;
+  --ce-muted: #66768b;
+  --ce-border: #e1e8f1;
+  --ce-radius: 18px;
+  --ce-shadow: 0 8px 28px rgba(9, 33, 63, .065);
+}
+
+html { min-width: 320px; }
+body.ce-app-page {
+  min-height: 100vh;
+  background: var(--ce-bg) !important;
+  color: var(--ce-text) !important;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+body.ce-app-page main {
+  width: min(1120px, calc(100% - 36px));
+  max-width: 1120px;
+  margin: 28px auto;
+}
+body.ce-app-page :is(h1,h2,h3,h4) { color: var(--ce-dark); line-height: 1.25; }
+body.ce-app-page h1 { margin: 0 0 18px; font-size: clamp(1.55rem, 3.4vw, 2.15rem); font-weight: 780; letter-spacing: -.035em; }
+body.ce-app-page h2 { font-size: clamp(1.15rem, 2.5vw, 1.5rem); font-weight: 730; letter-spacing: -.02em; }
+body.ce-app-page .card {
+  border-color: var(--ce-border);
+  border-radius: var(--ce-radius);
+  box-shadow: var(--ce-shadow);
+}
+body.ce-app-page :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]), select, textarea) {
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #d9e2ee;
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ce-text);
+  font: inherit;
+}
+body.ce-app-page textarea { min-height: 104px; resize: vertical; }
+body.ce-app-page :is(button, input[type=submit], .btn, a.button, .button) {
+  min-height: 42px;
+  border-radius: 11px;
+  font: inherit;
+  font-weight: 680;
+  cursor: pointer;
+}
+body.ce-app-page :is(button, input[type=submit], .btn, a.button, .button):disabled {
+  opacity: .58;
+  cursor: not-allowed;
+  transform: none;
+}
+body.ce-app-page a { text-underline-offset: 3px; }
+body.ce-app-page :is(table) { border-collapse: separate; border-spacing: 0; }
+body.ce-app-page :is(th,td) { vertical-align: middle; }
+body.ce-app-page th { background: var(--ce-surface-soft); }
+body.ce-app-page tr:last-child td { border-bottom: 0; }
+
+.ce-topbar {
+  min-height: 70px;
+  padding: 10px clamp(14px, 3vw, 34px);
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid var(--ce-border);
+  box-shadow: 0 3px 16px rgba(9,33,63,.045);
+  backdrop-filter: blur(16px);
+}
+.ce-brand { min-width: 0; color: var(--ce-dark); }
+.ce-brand img { width: 42px; height: 42px; object-fit: contain; }
+.ce-brand span { line-height: 1.2; }
+.ce-brand small { margin-top: 3px; }
+.ce-menu-button {
+  width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  border: 1px solid var(--ce-border) !important;
+  background: #fff !important;
+  color: var(--ce-dark) !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+.ce-menu-button:active { background: #f2f6fc !important; }
+.ce-menu {
+  width: min(340px, calc(100vw - 20px));
+  padding: 12px;
+  border: 1px solid var(--ce-border);
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(9,33,63,.17);
+}
+.ce-menu-group-label {
+  margin: 12px 8px 5px;
+  padding: 9px 4px 5px;
+  border-top: 1px solid #edf1f6;
+  color: #7b899b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.ce-menu a {
+  min-height: 42px;
+  padding: 10px 12px;
+  color: #263a53;
+  font-size: 13px;
+  font-weight: 650;
+}
+.ce-menu a:hover, .ce-menu a:focus-visible {
+  background: #edf4ff;
+  color: var(--ce-primary-dark);
+}
+.ce-menu .language-selector { margin-top: 10px; }
+
+/* Remove old dark admin dashboard styling and align it with the app */
+body.ce-admin-dashboard-page { background: var(--ce-bg) !important; color: var(--ce-text) !important; }
+body.ce-admin-dashboard-page main > .card { padding: clamp(17px, 2.5vw, 26px); background: #fff !important; color: var(--ce-text) !important; }
+body.ce-admin-dashboard-page main > .card a { display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 40px; margin: 7px 7px 0 0; padding: 10px 15px; background: #edf4ff; color: #1459bd; border: 1px solid #d8e7ff; }
+body.ce-admin-dashboard-page main > .card a:hover { background: #dceaff; }
+body.ce-admin-dashboard-page .stat { background: #f5f8fd !important; color: var(--ce-dark) !important; border: 1px solid var(--ce-border); }
+body.ce-admin-dashboard-page .stat strong { color: var(--ce-dark); }
+body.ce-admin-dashboard-page small { color: var(--ce-muted); }
+body.ce-admin-dashboard-page .error { color: #b42318; }
+
+/* Compact, clear role dashboards and finance surfaces */
+.ce-owner-oversight-page main > section,
+.ce-owner-oversight-page main > .card,
+.ce-wallet-page main > section,
+.ce-dashboard-page main > .card { padding: clamp(16px, 2.5vw, 24px); background: var(--ce-surface); }
+.ce-dashboard-page main > h2 { margin: 0 0 16px; }
+.ce-dashboard-page .card a { display: inline-flex; width: auto; min-height: 40px; align-items: center; justify-content: center; padding: 9px 14px; margin: 7px 7px 0 0; }
+.ce-wallet-page .ce-wallet-balance { border-radius: 20px; box-shadow: 0 12px 28px rgba(9,33,63,.12); }
+.ce-wallet-page .ce-wallet-history { overflow: hidden; }
+
+@media (max-width: 760px) {
+  body.ce-app-page main { width: calc(100% - 24px); margin: 18px auto; }
+  .ce-topbar { min-height: 62px; gap: 8px; padding: 8px 12px; }
+  .ce-brand img { width: 38px; height: 38px; }
+  .ce-menu { top: 60px; right: 8px; max-height: calc(100dvh - 76px); }
+  body.ce-app-page :is(button, input[type=submit], .btn, a.button, .button) { max-width: 100%; }
+  body.ce-app-page table { min-width: 560px; }
+  body.ce-app-page .table-wrap,
+  body.ce-app-page .ce-wallet-table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  body.ce-admin-dashboard-page main > .card a,
+  .ce-dashboard-page .card a { width: 100%; margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.ce-app-page *, body.ce-app-page *::before, body.ce-app-page *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+
+.ce-owner-financial-audit-page > header,
+.ce-owner-treasury-page > header {
+  margin: 0;
+  padding: 24px clamp(18px, 4vw, 48px);
+  background: linear-gradient(115deg, #09213f, #123c69) !important;
+  color: #fff !important;
+}
+.ce-owner-financial-audit-page > header h2,
+.ce-owner-treasury-page > header h2 { color: #fff !important; margin: 0 0 5px; }
+.ce-owner-financial-audit-page > header p,
+.ce-owner-treasury-page > header p { color: #d6e5f8; margin: 0; }
+.ce-owner-financial-audit-page main,
+.ce-owner-treasury-page main,
+.ce-admin-integrations-page main { width: min(1160px, calc(100% - 32px)); }
+.ce-owner-financial-audit-page .card,
+.ce-owner-treasury-page .card,
+.ce-admin-integrations-page .card { padding: clamp(15px, 2.3vw, 22px); }
+.ce-owner-financial-audit-page main > .card:first-child a,
+.ce-owner-treasury-page main > .card:first-child a { margin: 4px 6px 4px 0; }
+
+
+/* CHRIS EARN: blue USER mobile navigation */
+@media (max-width:760px) {
+    .ce-mobile-bottom-nav {
+        background: #1677ff !important;
+        border-top: 0 !important;
+        box-shadow: 0 -5px 22px rgba(22,119,255,.25) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+    .ce-mobile-bottom-nav a,
+    .ce-mobile-bottom-nav a:visited {
+        color: #ffffff !important;
+        border-radius: 10px;
+        transition: background-color .15s ease;
+    }
+    .ce-mobile-bottom-nav a small {
+        color: #ffffff !important;
+    }
+    .ce-mobile-bottom-nav a[aria-current="page"] {
+        color: #ffffff !important;
+        background: rgba(255,255,255,.20) !important;
+    }
+    .ce-mobile-bottom-nav a[aria-current="page"] small {
+        color: #ffffff !important;
+        font-weight: 800 !important;
+    }
+}
+
+
+/* CE MODERN FINTECH SVG NAV ICONS */
+@media(max-width:760px) {
+    .ce-mobile-bottom-nav a {
+        gap: 4px !important;
+        padding: 6px 2px !important;
+        min-height: 52px;
+    }
+    .ce-mobile-bottom-nav .ce-nav-icon {
+        width: 23px;
+        height: 23px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 23px;
+    }
+    .ce-mobile-bottom-nav .ce-nav-icon svg {
+        display: block;
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    .ce-mobile-bottom-nav a[aria-current="page"] .ce-nav-icon svg {
+        stroke-width: 2.3;
+    }
+}
+
+
+/* CHRIS EARN MOBILE NAVIGATION SPACING FIX */
+@media (max-width:760px) {
+  html, body {
+    scrollbar-width:none!important;
+    -ms-overflow-style:none!important;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    width:0!important;
+    height:0!important;
+    display:none!important;
+  }
+
+  body.ce-app-page {
+    padding-bottom:calc(100px + env(safe-area-inset-bottom))!important;
+  }
+
+  .ce-mobile-bottom-nav {
+    background:#1677ff!important;
+    background-image:none!important;
+    border-top:0!important;
+    box-shadow:0 -4px 16px rgba(7,27,53,.12)!important;
+  }
+}\n\n
+/* CE FIX: CONSTANT MOBILE NAV HEIGHT */
+@media (max-width:760px) {
+  .ce-mobile-bottom-nav {
+    box-sizing:border-box!important;
+    grid-template-rows:48px!important;
+    align-items:stretch!important;
+    gap:0!important;
+    padding:5px 5px calc(5px + env(safe-area-inset-bottom))!important;
+  }
+
+  .ce-mobile-bottom-nav a,
+  .ce-mobile-bottom-nav a:visited,
+  .ce-mobile-bottom-nav a[aria-current="page"] {
+    box-sizing:border-box!important;
+    height:48px!important;
+    min-height:48px!important;
+    max-height:48px!important;
+    margin:0!important;
+    padding:3px 2px!important;
+    border:0!important;
+    transform:none!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:3px!important;
+    line-height:1!important;
+    transition:none!important;
+  }
+
+  .ce-mobile-bottom-nav .ce-nav-icon {
+    width:21px!important;
+    height:21px!important;
+    flex:0 0 21px!important;
+  }
+
+  .ce-mobile-bottom-nav a small {
+    line-height:11px!important;
+    margin:0!important;
+  }
+}
+
+/* FINAL FIX: COMPACT MOBILE BOTTOM NAV */
+@media (max-width:760px) {
+  .ce-mobile-bottom-nav {
+    box-sizing:border-box!important;
+    height:calc(48px + env(safe-area-inset-bottom))!important;
+    grid-template-rows:48px!important;
+    padding:0 5px env(safe-area-inset-bottom)!important;
+    gap:0!important;
+  }
+
+  .ce-mobile-bottom-nav .ce-nav-icon,
+  .ce-mobile-bottom-nav .ce-nav-icon svg {
+    width:21px!important;
+    height:21px!important;
+  }
+
+  .ce-mobile-bottom-nav .ce-nav-icon {
+    flex:0 0 21px!important;
+  }
+
+  .ce-mobile-bottom-nav a,
+  .ce-mobile-bottom-nav a:visited,
+  .ce-mobile-bottom-nav a[aria-current="page"] {
+    height:48px!important;
+    min-height:48px!important;
+    max-height:48px!important;
+    padding:2px!important;
+    gap:2px!important;
+  }
+
+  .ce-mobile-bottom-nav a small {
+    font-size:11px!important;
+    line-height:11px!important;
+  }
+}
+
+/* HOME PAGE: PREVENT CONTENT FROM HIDING BEHIND BOTTOM NAV */
+@media (max-width:760px) {
+  body.ce-dashboard-page {
+    padding-bottom:calc(60px + env(safe-area-inset-bottom))!important;
+  }
+
+  body.ce-dashboard-page main {
+    padding-bottom:12px!important;
+  }
+}
+
+
+/* HOME: OVERRIDE DASHBOARD INLINE LINK STYLES */
+@media (max-width:760px) {
+  body.ce-dashboard-page .ce-mobile-bottom-nav a {
+    width:auto!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:2px!important;
+    box-sizing:border-box!important;
+    height:48px!important;
+    min-height:48px!important;
+    max-height:48px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:2px!important;
+    overflow:hidden!important;
+  }
+
+  body.ce-dashboard-page .ce-mobile-bottom-nav a small {
+    display:block!important;
+    width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    font-size:11px!important;
+    line-height:12px!important;
+    text-align:center!important;
+    white-space:nowrap!important;
+  }
+}
+
+/* KYC: PROFESSIONAL MOBILE CONSENT LAYOUT */
+.ce-kyc-page main {
+  width:min(600px, calc(100% - 28px));
+  margin:24px auto;
+}
+
+.ce-kyc-page .ce-kyc-consent {
+  display:block!important;
+  padding:18px!important;
+  line-height:1.6;
+  border:1px solid #dce7f5;
+  border-radius:14px;
+  background:#f1f6ff;
+}
+
+.ce-kyc-page .ce-kyc-consent > strong,
+.ce-kyc-page .ce-kyc-consent > p {
+  display:block!important;
+  width:100%!important;
+  margin:0 0 14px!important;
+}
+
+.ce-kyc-page .ce-kyc-consent label {
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+  width:100%!important;
+  margin:14px 0 0!important;
+  line-height:1.55;
+}
+
+.ce-kyc-page .ce-kyc-consent input[type="checkbox"] {
+  flex:0 0 20px!important;
+  width:20px!important;
+  height:20px!important;
+  margin:3px 0 0!important;
+}
+
+.ce-kyc-page .ce-kyc-consent label span {
+  flex:1 1 auto!important;
+  min-width:0!important;
+  overflow-wrap:anywhere;
+}
+
+@media(max-width:600px) {
+  .ce-kyc-page {
+    padding:10px!important;
+  }
+
+  .ce-kyc-page main {
+    width:100%!important;
+    margin:14px auto!important;
+  }
+
+  .ce-kyc-page main .card {
+    padding:17px!important;
+  }
+}
+
+
+/* CHRIS EARN compact language card, shared across pages */
+.ce-language-card {
+    margin-top: 14px !important;
+    margin-bottom: 10px !important;
+    padding: 12px !important;
+    border-radius: 13px !important;
+}
+
+.ce-language-card-heading {
+    gap: 8px !important;
+    margin-bottom: 9px !important;
+}
+
+.ce-language-card .ce-language-globe {
+    width: 30px !important;
+    height: 30px !important;
+    flex: 0 0 30px !important;
+    border-radius: 9px !important;
+}
+
+.ce-language-card .ce-language-globe svg {
+    width: 17px !important;
+    height: 17px !important;
+}
+
+.ce-language-card .ce-language-heading-text h3 {
+    margin-bottom: 2px !important;
+    font-size: 14px !important;
+}
+
+.ce-language-card .ce-language-current {
+    font-size: 11px !important;
+}
+
+.ce-language-card label {
+    margin-bottom: 5px !important;
+    font-size: 12px !important;
+}
+
+.ce-language-card select {
+    min-height: 40px !important;
+    padding: 8px 11px !important;
+    border-radius: 9px !important;
+    font-size: 14px !important;
+}
+
+/* USER-only notification header */
+.ce-user-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 62px;
+    padding: 8px 16px;
+    background: rgba(255,255,255,.97);
+    border-bottom: 1px solid #e3eaf2;
+    box-shadow: 0 3px 14px rgba(7,27,53,.06);
+    backdrop-filter: blur(14px);
+}
+
+.ce-user-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #071b35;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 850;
+    letter-spacing: .2px;
+}
+
+.ce-user-brand img {
+    display: block;
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.ce-user-notification {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #dce8f8;
+    border-radius: 14px;
+    background: #edf4ff;
+    color: #1677ff;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.ce-user-notification:active {
+    transform: scale(.95);
+}
+
+.ce-user-notification svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ce-user-notification span:not([hidden]) {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border: 2px solid #fff;
+    border-radius: 20px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.ce-user-notification span[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .ce-user-topbar {
+        min-height: 58px;
+        padding: 7px 13px;
+    }
+
+    .ce-user-brand img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .ce-user-notification {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* FIX: Notification icon with strictly fixed dimensions */
+body.ce-app-page .ce-user-notification {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    aspect-ratio: 1 / 1 !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    transition: background-color .2s ease !important;
+}
+
+body.ce-app-page .ce-user-notification svg {
+    display: block !important;
+    flex: 0 0 22px !important;
+    width: 22px !important;
+    min-width: 22px !important;
+    max-width: 22px !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    max-height: 22px !important;
+    aspect-ratio: 1 / 1 !important;
+    overflow: visible !important;
+    transform: none !important;
+}
+
+body.ce-app-page .ce-user-notification:active {
+    transform: none !important;
+}
+
+/* FIX: One consistent language card across all pages */
+body.ce-app-page .ce-language-card {
+    box-sizing: border-box !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 14px 0 10px !important;
+    padding: 14px !important;
+    border: 1px solid #e1e8f1 !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    box-shadow: 0 5px 18px rgba(7, 27, 53, .055) !important;
+}
+
+body.ce-app-page .ce-language-card *,
+body.ce-app-page .ce-language-card *::before,
+body.ce-app-page .ce-language-card *::after {
+    box-sizing: border-box;
+}
+
+body.ce-app-page .ce-language-card-heading {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    margin: 0 0 10px !important;
+}
+
+body.ce-app-page .ce-language-card .ce-language-globe {
+    display: inline-flex !important;
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+}
+
+body.ce-app-page .ce-language-card .ce-language-globe svg {
+    display: block !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    min-width: 18px !important;
+    max-width: 18px !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    max-height: 18px !important;
+}
+
+body.ce-app-page .ce-language-card select {
+    box-sizing: border-box !important;
+    display: block !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 9px 12px !important;
+    border-radius: 10px !important;
+}
+
+@media (max-width: 600px) {
+    body.ce-app-page .ce-user-notification {
+        flex-basis: 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+        max-width: 40px !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        max-height: 40px !important;
+    }
+}
+
+
+/* CHRIS EARN: final fixed mobile navigation dimensions */
+@media (max-width: 760px) {
+    body.ce-app-page {
+        padding-bottom: calc(100px + env(safe-area-inset-bottom)) !important;
+    }
+
+    body.ce-app-page .ce-mobile-bottom-nav {
+        box-sizing: border-box !important;
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        grid-template-rows: 48px !important;
+        align-items: stretch !important;
+        gap: 0 !important;
+        padding: 5px 5px calc(5px + env(safe-area-inset-bottom)) !important;
+    }
+
+    body.ce-app-page .ce-mobile-bottom-nav a,
+    body.ce-app-page .ce-mobile-bottom-nav a:visited,
+    body.ce-app-page .ce-mobile-bottom-nav a[aria-current="page"] {
+        box-sizing: border-box !important;
+        display: flex !important;
+        width: 100% !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        max-height: 48px !important;
+        margin: 0 !important;
+        padding: 3px 2px !important;
+        border: 0 !important;
+        transform: none !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 3px !important;
+        line-height: 1 !important;
+        font-size: 10px !important;
+        font-weight: 650 !important;
+    }
+
+    body.ce-app-page .ce-mobile-bottom-nav .ce-nav-icon {
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex: 0 0 23px !important;
+        width: 23px !important;
+        min-width: 23px !important;
+        max-width: 23px !important;
+        height: 23px !important;
+        min-height: 23px !important;
+        max-height: 23px !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    body.ce-app-page .ce-mobile-bottom-nav .ce-nav-icon svg {
+        display: block !important;
+        width: 22px !important;
+        min-width: 22px !important;
+        max-width: 22px !important;
+        height: 22px !important;
+        min-height: 22px !important;
+        max-height: 22px !important;
+        fill: none !important;
+        stroke: currentColor !important;
+        stroke-width: 1.8px !important;
+        stroke-linecap: round !important;
+        stroke-linejoin: round !important;
+        transform: none !important;
+    }
+
+    body.ce-app-page .ce-mobile-bottom-nav a[aria-current="page"] .ce-nav-icon svg {
+        stroke-width: 1.8px !important;
+    }
+
+    body.ce-app-page .ce-mobile-bottom-nav a small,
+    body.ce-app-page .ce-mobile-bottom-nav a[aria-current="page"] small {
+        font-size: 10px !important;
+        font-weight: 650 !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+    }
+}
+
+/* Professional notification unread count */
+#count {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#count-value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #1677ff, #075bd8);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 3px 9px rgba(22, 119, 255, 0.25);
+}
+
+/* CHRIS EARN GLOBAL FINTECH REFINEMENT */
+:root {
+    --ce-bg: #f5f7fb;
+    --ce-surface: #ffffff;
+    --ce-surface-soft: #f8faff;
+    --ce-primary: #2868d7;
+    --ce-primary-dark: #1d54b5;
+    --ce-dark: #102642;
+    --ce-text: #26384f;
+    --ce-muted: #748399;
+    --ce-border: #e7ecf3;
+    --ce-radius: 16px;
+    --ce-shadow: 0 5px 18px rgba(16, 38, 66, .045);
+}
+
+body.ce-app-page {
+    background: var(--ce-bg) !important;
+    color: var(--ce-text) !important;
+}
+
+body.ce-app-page main {
+    margin-top: 22px;
+}
+
+body.ce-app-page .card {
+    border: 1px solid var(--ce-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 16px rgba(16, 38, 66, .045) !important;
+}
+
+.ce-topbar,
+.ce-user-topbar {
+    box-sizing: border-box;
+    min-height: 60px !important;
+    padding: 7px 16px !important;
+    background: rgba(255,255,255,.97) !important;
+    border-bottom: 1px solid var(--ce-border) !important;
+    box-shadow: 0 2px 10px rgba(16,38,66,.035) !important;
+    backdrop-filter: blur(14px);
+}
+
+.ce-brand img,
+.ce-user-brand img {
+    width: 36px !important;
+    height: 36px !important;
+    object-fit: contain;
+}
+
+.ce-brand {
+    gap: 9px !important;
+    font-size: 15px !important;
+}
+
+.ce-menu-button {
+    width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    border-radius: 12px !important;
+    background: var(--ce-surface-soft) !important;
+    border-color: var(--ce-border) !important;
+}
+
+.ce-user-notification {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    flex: 0 0 40px !important;
+    border-radius: 12px !important;
+    background: #f1f5fc !important;
+    border-color: #e4eaf4 !important;
+    color: var(--ce-primary) !important;
+}
+
+.ce-user-notification svg {
+    width: 21px !important;
+    height: 21px !important;
+}
+
+.ce-menu {
+    border: 1px solid var(--ce-border) !important;
+    border-radius: 15px !important;
+    box-shadow: 0 12px 35px rgba(16,38,66,.13) !important;
+}
+
+.ce-menu a {
+    border-radius: 9px !important;
+}
+
+@media (max-width: 760px) {
+    .ce-topbar,
+    .ce-user-topbar {
+        min-height: 56px !important;
+        padding: 6px 12px !important;
+    }
+
+    .ce-brand img,
+    .ce-user-brand img {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .ce-user-notification {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        max-width: 38px !important;
+        flex-basis: 38px !important;
+    }
+
+    .ce-menu-button {
+        width: 38px !important;
+        height: 38px !important;
+        min-height: 38px !important;
+    }
+
+    .ce-mobile-bottom-nav {
+        background: rgba(255,255,255,.98) !important;
+        border-top: 1px solid var(--ce-border) !important;
+        box-shadow: 0 -3px 14px rgba(16,38,66,.07) !important;
+    }
+
+    .ce-mobile-bottom-nav a,
+    .ce-mobile-bottom-nav a:visited {
+        color: #758399 !important;
+    }
+
+    .ce-mobile-bottom-nav a small {
+        color: inherit !important;
+        font-weight: 600 !important;
+    }
+
+    .ce-mobile-bottom-nav a[aria-current="page"] {
+        color: var(--ce-primary) !important;
+        background: #edf3ff !important;
+        border-radius: 10px !important;
+    }
+
+    .ce-mobile-bottom-nav a[aria-current="page"] small {
+        color: var(--ce-primary) !important;
+        font-weight: 750 !important;
+    }
+}
+/* END CHRIS EARN GLOBAL FINTECH REFINEMENT */
+
+/* CHRIS EARN FINAL LAYOUT REFINEMENT */
+
+/* Dashboard */
+body.ce-dashboard-page main {
+    width: min(100% - 32px, 760px);
+    max-width: 760px;
+    margin: 26px auto 40px;
+    padding: 0;
+}
+
+body.ce-dashboard-page main > h2 {
+    color: var(--ce-dark);
+    font-size: clamp(21px, 3vw, 27px);
+    font-weight: 750;
+    margin-bottom: 20px;
+}
+
+body.ce-dashboard-page main > .card {
+    margin-bottom: 16px;
+    padding: clamp(18px, 3vw, 25px);
+}
+
+body.ce-dashboard-page .card h3 {
+    margin-top: 0;
+    color: var(--ce-dark);
+    font-size: 17px;
+}
+
+body.ce-dashboard-page .card p {
+    color: var(--ce-muted);
+    line-height: 1.65;
+}
+
+/* Admin dashboard */
+body.ce-admin-dashboard-page main {
+    width: min(100% - 32px, 1180px);
+    max-width: 1180px;
+    margin: 26px auto 42px;
+    padding: 0;
+}
+
+body.ce-admin-dashboard-page main > .card {
+    margin-bottom: 17px;
+    padding: clamp(17px, 2.5vw, 25px);
+}
+
+body.ce-admin-dashboard-page main h2,
+body.ce-admin-dashboard-page main h3 {
+    color: var(--ce-dark);
+    line-height: 1.4;
+}
+
+body.ce-admin-dashboard-page main p {
+    line-height: 1.6;
+}
+
+/* Owner oversight */
+body.ce-owner-oversight-page main {
+    width: min(100% - 32px, 1120px);
+    max-width: 1120px;
+    margin: 26px auto 42px;
+    padding: 0;
+}
+
+body.ce-owner-oversight-page main > h1 {
+    color: var(--ce-dark);
+    font-size: clamp(22px, 3vw, 29px);
+    margin: 0 0 22px;
+}
+
+body.ce-owner-oversight-page main > section {
+    box-sizing: border-box;
+    margin: 0 0 17px;
+    padding: clamp(17px, 2.5vw, 25px);
+    background: var(--ce-surface);
+    color: var(--ce-text);
+    border: 1px solid var(--ce-border);
+    border-radius: var(--ce-radius);
+    box-shadow: var(--ce-shadow);
+}
+
+body.ce-owner-oversight-page main > section h2 {
+    margin-top: 0;
+    color: var(--ce-dark);
+    font-size: 18px;
+}
+
+body.ce-owner-oversight-page main > section p {
+    color: var(--ce-muted);
+    line-height: 1.6;
+}
+
+body.ce-owner-oversight-page #create-admin-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    margin-top: 18px;
+}
+
+body.ce-owner-oversight-page #create-admin-form input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+body.ce-owner-oversight-page #create-admin-form label {
+    align-self: end;
+    color: var(--ce-text);
+    font-size: 14px;
+}
+
+body.ce-owner-oversight-page #create-admin-form button {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 3px 0 0;
+}
+
+body.ce-owner-oversight-page #create-admin-status,
+body.ce-owner-oversight-page #status {
+    overflow-wrap: anywhere;
+}
+
+body.ce-owner-oversight-page main > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 42px;
+    margin: 5px 8px 12px 0;
+    padding: 10px 16px;
+    border-radius: 11px;
+    background: #edf4ff;
+    color: #1459bd;
+    text-decoration: none;
+    font-weight: 650;
+}
+
+body.ce-owner-oversight-page main > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 120px;
+    margin: 5px 0 12px;
+    padding: 10px 17px;
+}
+
+/* Mobile layout */
+@media (max-width: 640px) {
+    body.ce-dashboard-page main,
+    body.ce-admin-dashboard-page main,
+    body.ce-owner-oversight-page main {
+        width: calc(100% - 24px);
+        margin: 18px auto 28px;
+    }
+
+    body.ce-dashboard-page main > .card,
+    body.ce-admin-dashboard-page main > .card,
+    body.ce-owner-oversight-page main > section {
+        margin-bottom: 13px;
+        padding: 17px;
+        border-radius: 14px;
+    }
+
+    body.ce-owner-oversight-page #create-admin-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 11px;
+    }
+
+    body.ce-owner-oversight-page #create-admin-form button {
+        grid-column: auto;
+    }
+
+    body.ce-owner-oversight-page main > a {
+        display: flex;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 8px 0;
+    }
+
+    body.ce-owner-oversight-page main > button {
+        width: 100%;
+    }
+}
+
+/* END CHRIS EARN FINAL LAYOUT REFINEMENT */
+
+/* CHRIS EARN PROFESSIONAL USER DASHBOARD */
+body.ce-dashboard-page .ce-dashboard-pro {
+    width: min(100% - 32px, 820px);
+    max-width: 820px;
+    margin: 28px auto 44px;
+    padding: 0;
+    display: grid;
+    gap: 18px;
+}
+
+.ce-dashboard-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 2px 12px;
+}
+
+.ce-dashboard-eyebrow {
+    display: block;
+    color: var(--ce-muted);
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+}
+
+.ce-dashboard-welcome h1 {
+    margin: 7px 0 4px;
+    color: var(--ce-dark);
+    font-size: clamp(23px, 4vw, 30px);
+    font-weight: 800;
+    letter-spacing: -.035em;
+}
+
+.ce-dashboard-welcome p {
+    margin: 0;
+    color: var(--ce-muted);
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.ce-dashboard-avatar {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #e8f1ff, #d7e7ff);
+    color: #175fc5;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.ce-dashboard-overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.ce-dashboard-info-card {
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 20px;
+    background: var(--ce-surface);
+    border: 1px solid var(--ce-border);
+    border-radius: 17px;
+    box-shadow: var(--ce-shadow);
+}
+
+.ce-dashboard-card-label {
+    color: var(--ce-muted);
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.ce-dashboard-status-value,
+.ce-dashboard-count {
+    color: var(--ce-dark);
+    font-size: clamp(21px, 3vw, 27px);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.ce-dashboard-card-caption {
+    color: var(--ce-muted);
+    font-size: 12px;
+}
+
+.ce-dashboard-notification-card a {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--ce-primary);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.ce-dashboard-section {
+    min-width: 0;
+    padding: 21px;
+    background: var(--ce-surface);
+    border: 1px solid var(--ce-border);
+    border-radius: 17px;
+    box-shadow: var(--ce-shadow);
+}
+
+.ce-dashboard-section h2 {
+    margin: 0;
+    color: var(--ce-dark);
+    font-size: 18px;
+    font-weight: 780;
+}
+
+.ce-dashboard-description {
+    margin: 12px 0 17px;
+    color: var(--ce-muted);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.ce-dashboard-partners-link,
+.ce-dashboard-account-link {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 54px;
+    margin: 0;
+    padding: 10px 0;
+    background: transparent;
+    color: var(--ce-text);
+    border: 0;
+    border-top: 1px solid var(--ce-border);
+    border-radius: 0;
+    text-align: left;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ce-dashboard-link-icon {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #edf4ff;
+    color: var(--ce-primary);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.ce-dashboard-link-arrow {
+    margin-left: auto;
+    color: var(--ce-muted);
+    font-size: 25px;
+    line-height: 1;
+}
+
+.ce-dashboard-account-section h2 {
+    margin-bottom: 12px;
+}
+
+@media (max-width: 640px) {
+    body.ce-dashboard-page .ce-dashboard-pro {
+        width: calc(100% - 24px);
+        margin: 19px auto 30px;
+        gap: 13px;
+    }
+
+    .ce-dashboard-overview {
+        gap: 10px;
+    }
+
+    .ce-dashboard-info-card {
+        padding: 15px 13px;
+        border-radius: 14px;
+    }
+
+    .ce-dashboard-section {
+        padding: 17px;
+        border-radius: 14px;
+    }
+
+    .ce-dashboard-avatar {
+        flex-basis: 46px;
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 360px) {
+    .ce-dashboard-overview {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+/* END CHRIS EARN PROFESSIONAL USER DASHBOARD */
