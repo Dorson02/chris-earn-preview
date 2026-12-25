@@ -1582,3 +1582,186 @@ body.ce-dashboard-page .ce-dashboard-section {
         border-radius: 19px;
     }
 }
+
+/* CHRIS EARN DASHBOARD VISUAL POLISH */
+body.ce-dashboard-page {
+    background: radial-gradient(ellipse at 50% 0%, rgba(22,119,255,.055), transparent 420px), #f3f6fb !important;
+}
+body.ce-dashboard-page .ce-user-topbar {
+    min-height: 64px !important;
+    padding-inline: max(18px, calc((100vw - 820px) / 2)) !important;
+    background: rgba(255,255,255,.96) !important;
+    border-bottom: 1px solid #e5ebf4 !important;
+}
+body.ce-dashboard-page .ce-user-brand {
+    gap: 10px !important;
+    color: #09213f !important;
+    font-size: 15px !important;
+    font-weight: 850 !important;
+    letter-spacing: .035em;
+    text-decoration: none !important;
+}
+body.ce-dashboard-page .ce-user-brand img {
+    width: 38px !important;
+    height: 38px !important;
+}
+body.ce-dashboard-page .ce-user-notification {
+    border: 1px solid #e2eaf5 !important;
+    border-radius: 13px !important;
+    background: #f3f7fd !important;
+    box-shadow: 0 3px 10px rgba(9,33,63,.045);
+}
+body.ce-dashboard-page > div[style*="margin:12px auto"] {
+    box-sizing: border-box;
+    margin: 15px auto 0 !important;
+    padding: 9px 13px !important;
+    border: 1px solid #d9e8ff;
+    border-radius: 999px !important;
+    background: #edf4ff !important;
+    color: #245ba4 !important;
+    font-size: 10px !important;
+    letter-spacing: .075em;
+}
+body.ce-dashboard-page .ce-dashboard-pro {
+    gap: 16px !important;
+    margin-top: 22px !important;
+}
+body.ce-dashboard-page .ce-dashboard-welcome {
+    min-height: 172px;
+    padding: 30px !important;
+    border-radius: 24px !important;
+    box-shadow: 0 16px 36px rgba(7,27,53,.16), inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+body.ce-dashboard-page .ce-dashboard-welcome h1 {
+    margin-bottom: 3px !important;
+}
+body.ce-dashboard-page .ce-dashboard-avatar {
+    width: 62px !important;
+    height: 62px !important;
+    flex-basis: 62px !important;
+    border-radius: 19px !important;
+    font-size: 25px !important;
+}
+body.ce-dashboard-page .ce-dashboard-overview {
+    gap: 13px !important;
+}
+body.ce-dashboard-page .ce-dashboard-info-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 142px;
+    justify-content: center;
+    padding: 20px !important;
+    border: 1px solid #e3eaf4 !important;
+    border-top: 3px solid #2677e8 !important;
+    border-radius: 19px !important;
+    background: linear-gradient(150deg, #fff, #fbfdff) !important;
+    box-shadow: 0 8px 23px rgba(9,33,63,.055) !important;
+}
+body.ce-dashboard-page .ce-dashboard-info-card::after {
+    content: "";
+    position: absolute;
+    width: 92px;
+    height: 92px;
+    right: -38px;
+    bottom: -48px;
+    border: 1px solid rgba(22,119,255,.10);
+    border-radius: 50%;
+    box-shadow: 0 0 0 12px rgba(22,119,255,.025);
+    pointer-events: none;
+}
+body.ce-dashboard-page .ce-dashboard-status-card {
+    border-top-color: #1b9a67 !important;
+}
+body.ce-dashboard-page .ce-dashboard-status-value {
+    color: #16834a !important;
+}
+body.ce-dashboard-page .ce-dashboard-count {
+    color: #1769e8 !important;
+    font-size: 30px !important;
+}
+body.ce-dashboard-page .ce-dashboard-section {
+    padding: 23px !important;
+    border: 1px solid #e3eaf4 !important;
+    border-radius: 19px !important;
+    background: rgba(255,255,255,.97) !important;
+    box-shadow: 0 7px 22px rgba(9,33,63,.045) !important;
+}
+body.ce-dashboard-page .ce-dashboard-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 3px;
+}
+body.ce-dashboard-page .ce-dashboard-section-heading .ce-dashboard-eyebrow {
+    margin-bottom: 5px;
+    color: #2872cf !important;
+    font-size: 10px !important;
+    letter-spacing: .12em;
+}
+body.ce-dashboard-page .ce-dashboard-section h2 {
+    font-size: 19px !important;
+    letter-spacing: -.025em;
+}
+body.ce-dashboard-page .ce-dashboard-description {
+    margin: 9px 0 18px !important;
+}
+body.ce-dashboard-page .ce-dashboard-partners-link,
+body.ce-dashboard-page .ce-dashboard-account-link {
+    min-height: 60px;
+    transition: background .16s ease, padding .16s ease;
+}
+body.ce-dashboard-page .ce-dashboard-partners-link:hover,
+body.ce-dashboard-page .ce-dashboard-account-link:hover {
+    padding-inline: 8px;
+    background: #f7faff;
+}
+body.ce-dashboard-page .ce-dashboard-link-icon {
+    border: 1px solid #deebff;
+    background: #f0f6ff;
+}
+body.ce-dashboard-page .ce-dashboard-account-section h2 {
+    margin-bottom: 14px !important;
+}
+@media (max-width: 640px) {
+    body.ce-dashboard-page .ce-user-topbar {
+        min-height: 58px !important;
+        padding-inline: 13px !important;
+    }
+    body.ce-dashboard-page > div[style*="margin:12px auto"] {
+        width: calc(100% - 26px) !important;
+        margin-top: 12px !important;
+        font-size: 9px !important;
+    }
+    body.ce-dashboard-page .ce-dashboard-pro {
+        margin-top: 16px !important;
+        gap: 12px !important;
+    }
+    body.ce-dashboard-page .ce-dashboard-welcome {
+        min-height: 145px;
+        padding: 22px 19px !important;
+        border-radius: 19px !important;
+    }
+    body.ce-dashboard-page .ce-dashboard-avatar {
+        width: 48px !important;
+        height: 48px !important;
+        flex-basis: 48px !important;
+        border-radius: 15px !important;
+    }
+    body.ce-dashboard-page .ce-dashboard-info-card {
+        min-height: 126px;
+        padding: 15px 13px !important;
+        border-radius: 15px !important;
+    }
+    body.ce-dashboard-page .ce-dashboard-section {
+        padding: 17px !important;
+        border-radius: 16px !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.ce-dashboard-page .ce-dashboard-partners-link,
+    body.ce-dashboard-page .ce-dashboard-account-link {
+        transition: none !important;
+    }
+}
+/* END CHRIS EARN DASHBOARD VISUAL POLISH */
